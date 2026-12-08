@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1011">
-  <meta name="description" content="Catálogo del VapSolo SUPER+ en VaperShop Reus. Consulta los 20 sabores, las fotos, la ficha técnica y el stock.">
+  <meta name="description" content="Catálogo de VapSolo SUPER+ y King Pro en VaperShop Reus. Consulta fotos, precios y stock por sabor.">
   <title>VaperShop Reus</title>
-  <link rel="stylesheet" href="estilos.css?v=4">
-  <script defer src="tienda.js?v=4"></script>
+  <link rel="stylesheet" href="estilos.css?v=6">
+  <script defer src="tienda.js?v=6"></script>
 </head>
 <body>
   <div class="shell">
@@ -17,8 +17,8 @@
         <span>Vaper<span class="brand-accent">Shop</span> <small>Reus</small></span>
       </a>
       <nav aria-label="Navegación principal">
-        <a href="#catalogo">Sabores</a>
-        <a href="#ficha">Ficha técnica</a>
+        <a class="model-link" href="#super-plus">SUPER+</a>
+        <a class="model-link" href="#king-pro">King Pro</a>
         <button id="bag" class="bag" type="button" aria-haspopup="dialog">
           Cesta <span id="count">0</span>
         </button>
@@ -26,69 +26,140 @@
     </header>
 
     <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-art" aria-hidden="true">
-          <div class="smoke smoke-wide"></div>
-          <div class="smoke smoke-rise"></div>
-          <div class="smoke smoke-edge"></div>
-        </div>
-        <div class="hero-copy">
-          <p class="maker">VapSolo</p>
-          <h1 id="hero-title">SUPER<span>+</span></h1>
-          <p>Hasta 40.000 caladas, flujo de aire ajustable y carga USB-C.</p>
-          <div class="hero-actions">
-            <a class="action action-primary" href="#catalogo">Ver sabores</a>
-            <p class="hero-price"><strong>13 €</strong><span>por unidad</span></p>
+      <noscript>Activa JavaScript para consultar el stock por sabor y probar la cesta.</noscript>
+      <section id="super-plus" class="model" aria-labelledby="hero-title">
+        <div class="hero">
+          <div class="hero-art" aria-hidden="true">
+            <div class="smoke smoke-wide"></div>
+            <div class="smoke smoke-rise"></div>
+            <div class="smoke smoke-edge"></div>
+          </div>
+          <div class="hero-copy">
+            <p class="maker">VapSolo</p>
+            <h1 class="hero-title" id="hero-title">SUPER<span>+</span></h1>
+            <p>Hasta 40.000 caladas, flujo de aire ajustable y carga USB-C.</p>
+            <div class="hero-actions">
+              <a class="action action-primary" href="#catalogo">Ver sabores</a>
+              <p class="hero-price"><strong data-unit-price>13 €</strong><span>por unidad</span></p>
+            </div>
+            <a class="spec-link" href="#ficha">Ficha técnica</a>
+          </div>
+          <div class="gallery" aria-label="Galería del VapSolo SUPER+">
+            <img class="gallery-main" id="gallery-image" src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-large.png?format=webp&amp;quality=80&amp;width=640" alt="Vista general del dispositivo" width="640" height="640">
+            <div class="gallery-thumbs" id="gallery-thumbs">
+              <button type="button" class="gallery-thumb" aria-label="Vista general del dispositivo" aria-pressed="true" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-large.png?format=webp&amp;quality=80&amp;width=640">
+                <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-large.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
+              </button>
+              <button type="button" class="gallery-thumb" aria-label="Presentación del VapSolo SUPER+" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-01-hero.png?format=webp&amp;quality=80&amp;width=640">
+                <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-01-hero.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
+              </button>
+              <button type="button" class="gallery-thumb" aria-label="Características del dispositivo" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-02-feature.png?format=webp&amp;quality=80&amp;width=640">
+                <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-02-feature.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
+              </button>
+              <button type="button" class="gallery-thumb" aria-label="Detalle del VapSolo SUPER+" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-03-detail.png?format=webp&amp;quality=80&amp;width=640">
+                <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-03-detail.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
+              </button>
+              <button type="button" class="gallery-thumb" aria-label="Fotografía del dispositivo en uso" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-04-lifestyle.png?format=webp&amp;quality=80&amp;width=640">
+                <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-04-lifestyle.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
+              </button>
+            </div>
           </div>
         </div>
-        <div class="gallery" aria-label="Galería del VapSolo SUPER+">
-          <img class="gallery-main" id="gallery-image" src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-large.png?format=webp&amp;quality=80&amp;width=640" alt="Vista general del dispositivo" width="640" height="640">
-          <div class="gallery-thumbs" id="gallery-thumbs">
-            <button type="button" class="gallery-thumb" aria-label="Vista general del dispositivo" aria-pressed="true" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-large.png?format=webp&amp;quality=80&amp;width=640">
-              <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-large.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
-            </button>
-            <button type="button" class="gallery-thumb" aria-label="Presentación del VapSolo SUPER+" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-01-hero.png?format=webp&amp;quality=80&amp;width=640">
-              <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-01-hero.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
-            </button>
-            <button type="button" class="gallery-thumb" aria-label="Características del dispositivo" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-02-feature.png?format=webp&amp;quality=80&amp;width=640">
-              <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-02-feature.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
-            </button>
-            <button type="button" class="gallery-thumb" aria-label="Detalle del VapSolo SUPER+" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-03-detail.png?format=webp&amp;quality=80&amp;width=640">
-              <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-03-detail.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
-            </button>
-            <button type="button" class="gallery-thumb" aria-label="Fotografía del dispositivo en uso" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-04-lifestyle.png?format=webp&amp;quality=80&amp;width=640">
-              <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-04-lifestyle.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
-            </button>
+
+        <section id="catalogo" class="catalog" aria-labelledby="catalog-title">
+          <div class="catalog-heading">
+            <div>
+              <h2 id="catalog-title">Sabores del SUPER+</h2>
+              <p class="flavor-count" role="status">20 sabores</p>
+            </div>
+            <label class="catalog-search">
+              <span>Buscar por sabor</span>
+              <input id="flavor-search" type="search" placeholder="Ej. Strawberry" autocomplete="off">
+            </label>
           </div>
-        </div>
+          <div class="catalog-grid" id="products"></div>
+          <p class="no-flavors" hidden>No hay sabores que coincidan con la búsqueda.</p>
+        </section>
+        <section class="specs" id="ficha" aria-labelledby="specs-title">
+          <h2 id="specs-title">Ficha técnica</h2>
+          <dl class="specs-list">
+            <div><dt>Modelo</dt><dd>VapSolo SUPER+</dd></div>
+            <div><dt>Caladas</dt><dd>Hasta 40.000, según el fabricante</dd></div>
+            <div><dt>Sabores</dt><dd>20</dd></div>
+            <div><dt>Flujo de aire</dt><dd>Ajustable</dd></div>
+            <div><dt>Depósitos</dt><dd>1</dd></div>
+            <div><dt>Carga</dt><dd>USB-C</dd></div>
+            <div><dt>Batería</dt><dd>650 mAh</dd></div>
+          </dl>
+        </section>
       </section>
 
-      <section id="catalogo" class="catalog" aria-labelledby="catalog-title">
-        <div class="catalog-heading">
-          <div>
-            <h2 id="catalog-title">Sabores</h2>
-            <p id="flavor-count" role="status">20 sabores</p>
+      <section id="king-pro" class="model model-king" aria-labelledby="king-title">
+        <div class="hero">
+          <div class="hero-art" aria-hidden="true">
+            <div class="smoke smoke-wide"></div>
+            <div class="smoke smoke-rise"></div>
+            <div class="smoke smoke-edge"></div>
           </div>
-          <label class="catalog-search">
-            <span>Buscar por sabor</span>
-            <input id="flavor-search" type="search" placeholder="Ej. Strawberry" autocomplete="off">
-          </label>
+          <div class="hero-copy">
+            <p class="maker">VapSolo</p>
+            <h2 class="hero-title" id="king-title">KING <span>PRO</span></h2>
+            <p>Hasta 65.000 caladas, flujo de aire ajustable y carga USB-C.</p>
+            <div class="hero-actions">
+              <a class="action action-primary" href="#sabores-king-pro">Ver sabores</a>
+              <p class="hero-price"><strong data-unit-price>14,50 €</strong><span>por unidad</span></p>
+            </div>
+            <a class="spec-link" href="#ficha-king-pro">Ficha técnica</a>
+          </div>
+          <div class="gallery" aria-label="Galería del VapSolo King Pro">
+            <img class="gallery-main" src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-king-pro-large.png?format=webp&amp;quality=80&amp;width=640" alt="Vista general del VapSolo King Pro" width="640" height="640" loading="lazy">
+            <div class="gallery-thumbs">
+              <button type="button" class="gallery-thumb" aria-label="Vista general del VapSolo King Pro" aria-pressed="true" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-king-pro-large.png?format=webp&amp;quality=80&amp;width=640">
+                <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-king-pro-large.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58" loading="lazy">
+              </button>
+              <button type="button" class="gallery-thumb" aria-label="Presentación del VapSolo King Pro" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-king-pro-01-hero.png?format=webp&amp;quality=80&amp;width=640">
+                <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-king-pro-01-hero.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58" loading="lazy">
+              </button>
+              <button type="button" class="gallery-thumb" aria-label="Características del VapSolo King Pro" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-king-pro-02-feature.png?format=webp&amp;quality=80&amp;width=640">
+                <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-king-pro-02-feature.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58" loading="lazy">
+              </button>
+              <button type="button" class="gallery-thumb" aria-label="Detalle del VapSolo King Pro" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-king-pro-03-detail.png?format=webp&amp;quality=80&amp;width=640">
+                <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-king-pro-03-detail.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58" loading="lazy">
+              </button>
+              <button type="button" class="gallery-thumb" aria-label="VapSolo King Pro en uso" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-king-pro-04-lifestyle-sq.png?format=webp&amp;quality=80&amp;width=640">
+                <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-king-pro-04-lifestyle-sq.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58" loading="lazy">
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="catalog-grid" id="products"></div>
-        <p id="no-flavors" hidden>No hay sabores que coincidan con la búsqueda.</p>
-        <noscript>Activa JavaScript para consultar los sabores y probar la cesta.</noscript>
-      </section>
-      <section class="specs" id="ficha" aria-labelledby="specs-title">
-        <h2 id="specs-title">Ficha técnica</h2>
-        <dl class="specs-list">
-          <div><dt>Modelo</dt><dd>VapSolo SUPER+</dd></div>
-          <div><dt>Caladas</dt><dd>Hasta 40.000, según el fabricante</dd></div>
-          <div><dt>Sabores</dt><dd>20</dd></div>
-          <div><dt>Flujo de aire</dt><dd>Ajustable</dd></div>
-          <div><dt>Depósitos</dt><dd>1</dd></div>
-          <div><dt>Carga</dt><dd>USB-C</dd></div>
-          <div><dt>Batería</dt><dd>650 mAh</dd></div>
-        </dl>
+
+        <section id="sabores-king-pro" class="catalog" aria-labelledby="king-catalog-title">
+          <div class="catalog-heading">
+            <div>
+              <h3 id="king-catalog-title">Sabores del King Pro</h3>
+              <p class="flavor-count" role="status">30 sabores</p>
+            </div>
+            <label class="catalog-search">
+              <span>Buscar por sabor</span>
+              <input type="search" placeholder="Ej. Mango" autocomplete="off">
+            </label>
+          </div>
+          <div class="catalog-grid"></div>
+          <p class="no-flavors" hidden>No hay sabores que coincidan con la búsqueda.</p>
+        </section>
+
+        <section class="specs" id="ficha-king-pro" aria-labelledby="king-specs-title">
+          <h3 id="king-specs-title">Ficha técnica</h3>
+          <dl class="specs-list">
+            <div><dt>Modelo</dt><dd>VapSolo King Pro</dd></div>
+            <div><dt>Caladas</dt><dd>Hasta 65.000, según el fabricante</dd></div>
+            <div><dt>Sabores</dt><dd>30 en el catálogo</dd></div>
+            <div><dt>Flujo de aire</dt><dd>Ajustable</dd></div>
+            <div><dt>Depósitos</dt><dd>1</dd></div>
+            <div><dt>Carga</dt><dd>USB-C</dd></div>
+            <div><dt>Batería</dt><dd>650 mAh</dd></div>
+          </dl>
+        </section>
       </section>
     </main>
 
