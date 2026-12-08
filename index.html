@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1011">
-  <meta name="description" content="Catálogo de demostración de VaperShop Reus. Consulta los sabores, las unidades y el precio por unidad.">
+  <meta name="description" content="Catálogo del VapSolo SUPER+ en VaperShop Reus. Consulta los 20 sabores, las fotos, la ficha técnica y el stock.">
   <title>VaperShop Reus</title>
-  <link rel="stylesheet" href="estilos.css?v=2">
-  <script defer src="tienda.js?v=2"></script>
+  <link rel="stylesheet" href="estilos.css?v=3">
+  <script defer src="tienda.js?v=3"></script>
 </head>
 <body>
   <div class="shell">
@@ -18,6 +18,7 @@
       </a>
       <nav aria-label="Navegación principal">
         <a href="#catalogo">Sabores</a>
+        <a href="#ficha">Ficha técnica</a>
         <button id="bag" class="bag" type="button" aria-haspopup="dialog">
           Cesta <span id="count">0</span>
         </button>
@@ -30,37 +31,84 @@
           <div class="smoke smoke-wide"></div>
           <div class="smoke smoke-rise"></div>
           <div class="smoke smoke-edge"></div>
-          <span class="device hero-device"></span>
         </div>
         <div class="hero-copy">
-          <h1 id="hero-title">VaperShop <span>Reus.</span></h1>
-          <p>Explora los sabores y consulta cuántas unidades quedan de cada uno.</p>
+          <p class="maker">VapSolo</p>
+          <h1 id="hero-title">SUPER<span>+</span></h1>
+          <p>Hasta 40.000 caladas, flujo de aire ajustable y carga USB-C.</p>
           <div class="hero-actions">
             <a class="action action-primary" href="#catalogo">Ver sabores</a>
             <p class="hero-price"><strong>13 €</strong><span>por unidad</span></p>
+          </div>
+        </div>
+        <div class="gallery" aria-label="Galería del VapSolo SUPER+">
+          <img class="gallery-main" id="gallery-image" src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-large.png?format=webp&amp;quality=80&amp;width=640" alt="Vista general del dispositivo" width="640" height="640">
+          <div class="gallery-thumbs" id="gallery-thumbs">
+            <button type="button" class="gallery-thumb" aria-label="Vista general del dispositivo" aria-pressed="true" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-large.png?format=webp&amp;quality=80&amp;width=640">
+              <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-large.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
+            </button>
+            <button type="button" class="gallery-thumb" aria-label="Presentación del VapSolo SUPER+" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-01-hero.png?format=webp&amp;quality=80&amp;width=640">
+              <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-01-hero.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
+            </button>
+            <button type="button" class="gallery-thumb" aria-label="Características del dispositivo" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-02-feature.png?format=webp&amp;quality=80&amp;width=640">
+              <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-02-feature.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
+            </button>
+            <button type="button" class="gallery-thumb" aria-label="Detalle del VapSolo SUPER+" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-03-detail.png?format=webp&amp;quality=80&amp;width=640">
+              <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-03-detail.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
+            </button>
+            <button type="button" class="gallery-thumb" aria-label="Fotografía del dispositivo en uso" aria-pressed="false" data-photo="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-04-lifestyle.png?format=webp&amp;quality=80&amp;width=640">
+              <img src="https://static.vapsolo.com/uploads/sites/4/2026/10/vapsolo-super-plus-04-lifestyle.png?format=webp&amp;quality=80&amp;width=320" alt="" width="58" height="58">
+            </button>
           </div>
         </div>
       </section>
 
       <section id="catalogo" class="catalog" aria-labelledby="catalog-title">
         <div class="catalog-heading">
-          <h2 id="catalog-title">Sabores</h2>
-          <p id="catalog-note">Sabores y stock de ejemplo</p>
+          <div>
+            <h2 id="catalog-title">Sabores</h2>
+            <p id="flavor-count" role="status">20 sabores</p>
+          </div>
+          <label class="catalog-search">
+            <span>Buscar por sabor</span>
+            <input id="flavor-search" type="search" placeholder="Ej. Strawberry" autocomplete="off">
+          </label>
         </div>
         <div class="catalog-grid" id="products"></div>
+        <p id="no-flavors" hidden>No hay sabores que coincidan con la búsqueda.</p>
         <noscript>Activa JavaScript para consultar los sabores y probar la cesta.</noscript>
+      </section>
+      <section class="specs" id="ficha" aria-labelledby="specs-title">
+        <h2 id="specs-title">Ficha técnica</h2>
+        <dl class="specs-list">
+          <div><dt>Modelo</dt><dd>VapSolo SUPER+</dd></div>
+          <div><dt>Serie</dt><dd>Art</dd></div>
+          <div><dt>Tipo</dt><dd>Vaper desechable recargable</dd></div>
+          <div><dt>Caladas</dt><dd>Hasta 40.000, según el fabricante</dd></div>
+          <div><dt>Estilo de vapeo</dt><dd>MTL / RDL</dd></div>
+          <div><dt>Depósitos</dt><dd>1</dd></div>
+          <div><dt>Sabores</dt><dd>20</dd></div>
+          <div><dt>Flujo de aire</dt><dd>Ajustable</dd></div>
+          <div><dt>Resistencia</dt><dd>Mesh de 1,0 Ω</dd></div>
+          <div><dt>Batería</dt><dd>650 mAh</dd></div>
+          <div><dt>Carga</dt><dd>USB-C</dd></div>
+          <div><dt>Pantalla LED</dt><dd>No</dd></div>
+          <div><dt>Dimensiones</dt><dd>42 × 42 × 112 mm</dd></div>
+          <div><dt>Peso</dt><dd>99 g</dd></div>
+          <div><dt>Nicotina (ficha del fabricante)</dt><dd>2 % y 5 %</dd></div>
+        </dl>
       </section>
     </main>
 
     <footer class="site-footer">
       <strong>VaperShop Reus</strong>
-      <span>Catálogo de demostración</span>
+      <span>Fotos y especificaciones de <a href="https://www.vapsolo.com/es/product/super-plus/">VapSolo</a> · Catálogo de demostración</span>
     </footer>
   </div>
 
   <template id="product-template">
     <article class="card">
-      <div class="card-art" aria-hidden="true"><span class="device card-device"></span></div>
+      <div class="card-art"><img class="card-photo" alt="" width="320" height="320" loading="lazy" decoding="async"></div>
       <div class="card-content">
         <div class="card-heading">
           <h3></h3>

@@ -1,9 +1,26 @@
 const unitPrice = 13;
-const exampleCatalog = true;
+const photoBase = 'https://static.vapsolo.com/uploads/sites/4/2026/';
 const products = [
-  { id: 'frutos-rojos', name: 'Frutos rojos', stock: 8, accent: '#e585aa' },
-  { id: 'mango-helado', name: 'Mango helado', stock: 4, accent: '#f0b066' },
-  { id: 'menta-fresca', name: 'Menta fresca', stock: 0, accent: '#79d4bb' }
+  { id: 'berry-soda', name: 'Berry Soda', stock: 0, image: '09/18-Berry-Soda.png' },
+  { id: 'black-ice-dragonfruit-strawberry', name: 'Black Ice Dragonfruit Strawberry', stock: 0, image: '10/vapsolo-super-plus-large.png' },
+  { id: 'cool-mint', name: 'Cool Mint', stock: 0, image: '09/7-Cool-Mint.png' },
+  { id: 'juicy-peach-ice', name: 'Juicy Peach Ice', stock: 0, image: '09/20-Juicy-Peach-Ice.png' },
+  { id: 'lemon-lime', name: 'Lemon Lime', stock: 0, image: '09/6-Lemon-Lime.png' },
+  { id: 'triple-melon', name: 'Triple Melon', stock: 0, image: '09/16-Triple-Melon.png' },
+  { id: 'blueberry-ice', name: 'Blueberry Ice', stock: 0, image: '09/2-Blueberry-Ice.png' },
+  { id: 'cocoloco', name: 'Cocoloco', stock: 0, image: '09/17-Cocoloco.png' },
+  { id: 'cotton-candy', name: 'Cotton Candy', stock: 0, image: '09/19-Cotton-Candy.png' },
+  { id: 'double-apple', name: 'Double Apple', stock: 0, image: '09/3-Double-Apple.png' },
+  { id: 'love-66', name: 'Love 66', stock: 0, image: '09/1-love-66.png' },
+  { id: 'peach-berry', name: 'Peach Berry', stock: 0, image: '09/15-Peach-Berry.png' },
+  { id: 'peach-mango-pineapple', name: 'Peach Mango Pineapple', stock: 0, image: '09/13-Peach-Mango-Pineapple.png' },
+  { id: 'pink-lemonade', name: 'Pink Lemonade', stock: 0, image: '09/11-Pink-Lemonade.png' },
+  { id: 'raspberry-watermelon', name: 'Raspberry Watermelon', stock: 0, image: '09/9-Raspberry-Watermelon.png' },
+  { id: 'strawberry-banana', name: 'Strawberry Banana', stock: 0, image: '09/8-Strawberry-Banana.png' },
+  { id: 'strawberry-ice', name: 'Strawberry Ice', stock: 0, image: '09/12-Strawberry-Ice.png' },
+  { id: 'strawberry-kiwi', name: 'Strawberry Kiwi', stock: 0, image: '09/5-Strawberry-Kiwi.png' },
+  { id: 'triple-cherry', name: 'Triple Cherry', stock: 0, image: '09/14-Triple-Cherry.png' },
+  { id: 'watermelon-ice', name: 'Watermelon Ice', stock: 0, image: '09/4-Watermelon-Ice.png' }
 ];
 
 const storageKey = 'vapershop-reus-cart-v1';
@@ -11,6 +28,7 @@ const element = id => document.getElementById(id);
 const money = amount => amount + ' €';
 const productsById = new Map(products.map(product => [product.id, product]));
 const addButtons = new Map();
+const cards = new Map();
 const cart = new Map();
 let toastTimer;
 
@@ -18,7 +36,7 @@ try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
   for (const product of products) {
     const quantity = saved?.[product.id];
-    if (Number.isInteger(quantity) && quantity > 0) {
+    if (product.stock > 0 && Number.isInteger(quantity) && quantity > 0) {
       cart.set(product.id, Math.min(quantity, product.stock));
     }
   }
@@ -28,8 +46,10 @@ try {
 
 function addCard(product) {
   const card = element('product-template').content.firstElementChild.cloneNode(true);
-  card.style.setProperty('--device-accent', product.accent);
-  card.style.setProperty('--haze', product.accent + '59');
+  const photo = card.querySelector('.card-photo');
+  photo.src = photoBase + product.image + '?format=webp&quality=80&width=320';
+  photo.alt = 'VapSolo SUPER+ · ' + product.name;
+  cards.set(product.id, card);
   card.querySelector('h3').textContent = product.name;
   card.querySelector('.card-price').textContent = money(unitPrice);
 
@@ -118,8 +138,30 @@ function changeQuantity(product, step) {
   return true;
 }
 
-element('catalog-note').hidden = !exampleCatalog;
 products.forEach(addCard);
+
+element('flavor-search').addEventListener('input', event => {
+  const search = event.target.value.trim().toLocaleLowerCase('es');
+  let matches = 0;
+  for (const product of products) {
+    const visible = product.name.toLocaleLowerCase('es').includes(search);
+    cards.get(product.id).hidden = !visible;
+    if (visible) matches++;
+  }
+  element('flavor-count').textContent = matches === 1 ? '1 sabor' : matches + ' sabores';
+  element('no-flavors').hidden = matches > 0;
+});
+
+element('gallery-thumbs').addEventListener('click', event => {
+  const button = event.target.closest('.gallery-thumb');
+  if (!button || button.getAttribute('aria-pressed') === 'true') return;
+  const thumbs = element('gallery-thumbs');
+  thumbs.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+  button.setAttribute('aria-pressed', 'true');
+  const photo = element('gallery-image');
+  photo.alt = button.getAttribute('aria-label');
+  photo.src = button.dataset.photo;
+});
 
 element('lines').addEventListener('click', event => {
   const button = event.target.closest('button[data-step]');
