@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0b1011">
   <meta name="description" content="Catálogo de VapSolo SUPER+ y King Pro en VaperShop Reus. Consulta fotos, precios y stock por sabor.">
   <title>VaperShop Reus</title>
-  <link rel="stylesheet" href="estilos.css?v=7">
-  <script defer src="tienda.js?v=7"></script>
+  <link rel="stylesheet" href="estilos.css?v=8">
+  <script defer src="tienda.js?v=8"></script>
 </head>
 <body>
   <div class="shell">
@@ -21,14 +21,11 @@
           <a class="model-link" href="#super-plus" aria-current="page">SUPER+</a>
           <a class="model-link" href="#king-pro">King Pro</a>
         </div>
-        <button id="bag" class="bag" type="button" aria-haspopup="dialog">
-          Cesta <span id="count">0</span>
-        </button>
       </nav>
     </header>
 
     <main>
-      <noscript>Activa JavaScript para consultar el stock por sabor y probar la cesta.</noscript>
+      <noscript>Activa JavaScript para ver los sabores y consultar el stock.</noscript>
       <section id="super-plus" class="model" aria-labelledby="hero-title">
         <div class="hero">
           <div class="hero-art" aria-hidden="true">
@@ -180,22 +177,8 @@
           <p class="card-price"></p>
         </div>
         <p class="stock"></p>
-        <button class="action action-add" type="button">Añadir a la cesta</button>
       </div>
     </article>
   </template>
-
-  <dialog id="cart" aria-labelledby="cart-title">
-    <div class="cart-header">
-      <h2 id="cart-title">Tu cesta</h2>
-      <button id="close" class="action action-quiet" type="button">Cerrar</button>
-    </div>
-    <div id="lines"></div>
-    <div class="cart-total">Total <strong id="amount">0 €</strong></div>
-    <p class="fine">Pedido de prueba sin cobro.</p>
-    <button id="checkout" class="action action-primary" type="button">Simular pedido</button>
-    <p id="result" role="status"></p>
-  </dialog>
-  <div class="toast" id="toast" role="status"></div>
 </body>
 </html>

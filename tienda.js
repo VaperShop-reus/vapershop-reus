@@ -65,9 +65,7 @@ const models = [
     ]
   }
 ];
-const products = models.flatMap(model => model.flavors.map(flavor => ({ ...flavor, model })));
 
-const storageKey = 'vapershop-reus-cart-v1';
 const element = id => document.getElementById(id);
 function money(cents) {
   return (cents / 100).toLocaleString('es-ES', {
@@ -75,119 +73,21 @@ function money(cents) {
     maximumFractionDigits: 2
   }) + ' €';
 }
-const productsById = new Map(products.map(product => [product.id, product]));
-const addButtons = new Map();
-const cart = new Map();
-let toastTimer;
 
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
-  for (const product of products) {
-    const quantity = saved?.[product.id];
-    if (product.stock > 0 && Number.isInteger(quantity) && quantity > 0) {
-      cart.set(product.id, Math.min(quantity, product.stock));
-    }
-  }
-} catch {
-  // The cart remains usable when storage is unavailable.
-}
-
-function makeCard(product) {
+function makeCard(product, model) {
   const card = element('product-template').content.firstElementChild.cloneNode(true);
   const photo = card.querySelector('.card-photo');
   photo.src = photoBase + product.image + '?format=webp&quality=80&width=320';
-  photo.alt = 'VapSolo ' + product.model.name + ' · ' + product.name;
+  photo.alt = 'VapSolo ' + model.name + ' · ' + product.name;
   card.querySelector('h3').textContent = product.name;
-  card.querySelector('.card-price').textContent = money(product.model.priceCents);
+  card.querySelector('.card-price').textContent = money(model.priceCents);
 
   const stockLabel = card.querySelector('.stock');
   stockLabel.toggleAttribute('data-sold-out', product.stock === 0);
   stockLabel.textContent = product.stock === 0
     ? 'Agotado · 0 unidades'
     : product.stock === 1 ? 'Queda 1 unidad' : 'Quedan ' + product.stock + ' unidades';
-
-  const button = card.querySelector('button');
-  addButtons.set(product.id, button);
-  button.addEventListener('click', () => {
-    if (changeQuantity(product, 1)) announce(product.name + ' · ' + product.model.name + ' en tu cesta');
-  });
   return card;
-}
-
-function announce(message) {
-  element('toast').textContent = message;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { element('toast').textContent = ''; }, 2500);
-}
-
-function quantityButton(product, step, disabled) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'action action-quiet';
-  button.dataset.product = product.id;
-  button.dataset.step = step;
-  button.textContent = step > 0 ? '+' : '−';
-  button.setAttribute('aria-label', (step > 0 ? 'Añadir una unidad de ' : 'Quitar una unidad de ') + product.name + ' · ' + product.model.name);
-  button.disabled = disabled;
-  return button;
-}
-
-function renderCart() {
-  let count = 0;
-  let total = 0;
-  for (const [id, quantity] of cart) {
-    count += quantity;
-    total += quantity * productsById.get(id).model.priceCents;
-  }
-  element('count').textContent = count;
-  element('amount').textContent = money(total);
-  element('checkout').disabled = count === 0;
-
-  const lines = element('lines');
-  lines.replaceChildren();
-  if (count === 0) lines.textContent = 'Tu cesta está vacía.';
-
-  for (const product of products) {
-    const quantity = cart.get(product.id) ?? 0;
-    const addButton = addButtons.get(product.id);
-    addButton.disabled = quantity >= product.stock;
-    addButton.textContent = product.stock === 0 ? 'Agotado' : addButton.disabled ? 'Máximo en la cesta' : 'Añadir a la cesta';
-    addButton.setAttribute('aria-label', addButton.textContent + ' · ' + product.name + ' · ' + product.model.name);
-    if (quantity === 0) continue;
-
-    const row = document.createElement('div');
-    row.className = 'cart-line';
-    const details = document.createElement('div');
-    const name = document.createElement('strong');
-    name.textContent = product.name;
-    const subtotal = document.createElement('p');
-    subtotal.textContent = product.model.name + ' · ' + money(quantity * product.model.priceCents);
-    details.append(name, subtotal);
-
-    const controls = document.createElement('div');
-    controls.className = 'quantity';
-    const number = document.createElement('span');
-    number.textContent = quantity;
-    controls.append(quantityButton(product, -1, false), number, quantityButton(product, 1, quantity >= product.stock));
-    row.append(details, controls);
-    lines.append(row);
-  }
-
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(cart)));
-  } catch {
-    // The cart remains usable when storage is unavailable.
-  }
-}
-
-function changeQuantity(product, step) {
-  const quantity = (cart.get(product.id) ?? 0) + step;
-  if (quantity < 0 || quantity > product.stock) return false;
-  if (quantity === 0) cart.delete(product.id);
-  else cart.set(product.id, quantity);
-  element('result').textContent = '';
-  renderCart();
-  return true;
 }
 
 for (const model of models) {
@@ -195,15 +95,14 @@ for (const model of models) {
   const grid = section.querySelector('.catalog-grid');
   const flavorCount = section.querySelector('.flavor-count');
   const noFlavors = section.querySelector('.no-flavors');
-  const modelProducts = products.filter(product => product.model === model);
-  const cards = modelProducts.map(makeCard);
+  const cards = model.flavors.map(flavor => makeCard(flavor, model));
   grid.append(...cards);
   section.querySelector('[data-unit-price]').textContent = money(model.priceCents);
 
   section.querySelector('.catalog-search input').addEventListener('input', event => {
     const search = normalizeFlavor(event.target.value.trim());
     let matches = 0;
-    for (const [index, product] of modelProducts.entries()) {
+    for (const [index, product] of model.flavors.entries()) {
       const visible = normalizeFlavor(product.name).includes(search);
       cards[index].hidden = !visible;
       if (visible) matches++;
@@ -248,29 +147,3 @@ function showRequestedModel() {
 
 window.addEventListener('hashchange', showRequestedModel);
 showRequestedModel();
-
-element('lines').addEventListener('click', event => {
-  const button = event.target.closest('button[data-step]');
-  if (!button) return;
-  const { product, step } = button.dataset;
-  if (!changeQuantity(productsById.get(product), Number(step))) return;
-  const buttons = [...element('lines').querySelectorAll('button:not(:disabled)')];
-  const next = buttons.find(control => control.dataset.product === product && control.dataset.step === step)
-    ?? buttons.find(control => control.dataset.product === product)
-    ?? element('close');
-  next.focus();
-});
-
-element('bag').addEventListener('click', () => {
-  element('result').textContent = '';
-  element('cart').showModal();
-});
-element('close').addEventListener('click', () => element('cart').close());
-element('checkout').addEventListener('click', () => {
-  const total = element('amount').textContent;
-  cart.clear();
-  renderCart();
-  element('result').textContent = 'Simulación completada por ' + total + '.';
-  element('close').focus();
-});
-renderCart();
