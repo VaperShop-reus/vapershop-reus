@@ -228,6 +228,27 @@ function normalizeFlavor(name) {
   return name.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('es');
 }
 
+const modelLinks = document.querySelectorAll('.model-link');
+
+function showRequestedModel() {
+  const target = element(window.location.hash.slice(1));
+  const requestedModel = target?.closest('.model');
+  const selectedModel = requestedModel ?? element(models[0].section);
+
+  for (const link of modelLinks) {
+    const section = element(link.hash.slice(1));
+    const selected = section === selectedModel;
+    section.hidden = !selected;
+    if (selected) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+
+  if (requestedModel) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
+window.addEventListener('hashchange', showRequestedModel);
+showRequestedModel();
+
 element('lines').addEventListener('click', event => {
   const button = event.target.closest('button[data-step]');
   if (!button) return;

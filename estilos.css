@@ -40,8 +40,29 @@ a, button { -webkit-tap-highlight-color: transparent; }
   background: #0b1011ed;
   backdrop-filter: blur(14px);
 }
-.model-link { white-space: nowrap; }
-.model + .model { margin-top: 70px; }
+.model-switch {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+}
+.site-header .model-link {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.site-header .model-link[aria-current="page"] {
+  background: var(--mint);
+  color: #0d2923;
+  font-weight: 750;
+}
+.site-header .model-link[href="#king-pro"][aria-current="page"] {
+  background: #ffd495;
+  color: #34220e;
+}
 .model-king { --mint: #ffd495; }
 .model-king .hero { border-color: #514130; background: linear-gradient(106deg, #1a1717 20%, #28231a 62%, #4f3924); }
 .model-king .hero-art { filter: sepia(.75) hue-rotate(342deg); }

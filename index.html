@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0b1011">
   <meta name="description" content="Catálogo de VapSolo SUPER+ y King Pro en VaperShop Reus. Consulta fotos, precios y stock por sabor.">
   <title>VaperShop Reus</title>
-  <link rel="stylesheet" href="estilos.css?v=6">
-  <script defer src="tienda.js?v=6"></script>
+  <link rel="stylesheet" href="estilos.css?v=7">
+  <script defer src="tienda.js?v=7"></script>
 </head>
 <body>
   <div class="shell">
@@ -17,8 +17,10 @@
         <span>Vaper<span class="brand-accent">Shop</span> <small>Reus</small></span>
       </a>
       <nav aria-label="Navegación principal">
-        <a class="model-link" href="#super-plus">SUPER+</a>
-        <a class="model-link" href="#king-pro">King Pro</a>
+        <div class="model-switch">
+          <a class="model-link" href="#super-plus" aria-current="page">SUPER+</a>
+          <a class="model-link" href="#king-pro">King Pro</a>
+        </div>
         <button id="bag" class="bag" type="button" aria-haspopup="dialog">
           Cesta <span id="count">0</span>
         </button>
@@ -94,7 +96,7 @@
         </section>
       </section>
 
-      <section id="king-pro" class="model model-king" aria-labelledby="king-title">
+      <section id="king-pro" class="model model-king" aria-labelledby="king-title" hidden>
         <div class="hero">
           <div class="hero-art" aria-hidden="true">
             <div class="smoke smoke-wide"></div>
