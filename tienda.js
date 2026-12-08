@@ -1,26 +1,26 @@
 const unitPrice = 13;
-const photoBase = 'https://static.vapsolo.com/uploads/sites/4/2026/';
+const photoBase = 'https://static.vapsolo.com/uploads/sites/';
 const products = [
-  { id: 'berry-soda', name: 'Berry Soda', stock: 0, image: '09/18-Berry-Soda.png' },
-  { id: 'black-ice-dragonfruit-strawberry', name: 'Black Ice Dragonfruit Strawberry', stock: 0, image: '10/vapsolo-super-plus-large.png' },
-  { id: 'cool-mint', name: 'Cool Mint', stock: 0, image: '09/7-Cool-Mint.png' },
-  { id: 'juicy-peach-ice', name: 'Juicy Peach Ice', stock: 0, image: '09/20-Juicy-Peach-Ice.png' },
-  { id: 'lemon-lime', name: 'Lemon Lime', stock: 0, image: '09/6-Lemon-Lime.png' },
-  { id: 'triple-melon', name: 'Triple Melon', stock: 0, image: '09/16-Triple-Melon.png' },
-  { id: 'blueberry-ice', name: 'Blueberry Ice', stock: 0, image: '09/2-Blueberry-Ice.png' },
-  { id: 'cocoloco', name: 'Cocoloco', stock: 0, image: '09/17-Cocoloco.png' },
-  { id: 'cotton-candy', name: 'Cotton Candy', stock: 0, image: '09/19-Cotton-Candy.png' },
-  { id: 'double-apple', name: 'Double Apple', stock: 0, image: '09/3-Double-Apple.png' },
-  { id: 'love-66', name: 'Love 66', stock: 0, image: '09/1-love-66.png' },
-  { id: 'peach-berry', name: 'Peach Berry', stock: 0, image: '09/15-Peach-Berry.png' },
-  { id: 'peach-mango-pineapple', name: 'Peach Mango Pineapple', stock: 0, image: '09/13-Peach-Mango-Pineapple.png' },
-  { id: 'pink-lemonade', name: 'Pink Lemonade', stock: 0, image: '09/11-Pink-Lemonade.png' },
-  { id: 'raspberry-watermelon', name: 'Raspberry Watermelon', stock: 0, image: '09/9-Raspberry-Watermelon.png' },
-  { id: 'strawberry-banana', name: 'Strawberry Banana', stock: 0, image: '09/8-Strawberry-Banana.png' },
-  { id: 'strawberry-ice', name: 'Strawberry Ice', stock: 0, image: '09/12-Strawberry-Ice.png' },
-  { id: 'strawberry-kiwi', name: 'Strawberry Kiwi', stock: 0, image: '09/5-Strawberry-Kiwi.png' },
-  { id: 'triple-cherry', name: 'Triple Cherry', stock: 0, image: '09/14-Triple-Cherry.png' },
-  { id: 'watermelon-ice', name: 'Watermelon Ice', stock: 0, image: '09/4-Watermelon-Ice.png' }
+  { id: 'berry-soda', name: 'Berry Soda', stock: 0, image: '4/2026/09/18-Berry-Soda.png' },
+  { id: 'black-ice-dragonfruit-strawberry', name: 'Black Ice Dragonfruit Strawberry', stock: 0, image: '12/2026/10/10-Black-Ice-Dragonfruit-Strawberry-1.webp' },
+  { id: 'cool-mint', name: 'Cool Mint', stock: 0, image: '4/2026/09/7-Cool-Mint.png' },
+  { id: 'juicy-peach-ice', name: 'Juicy Peach Ice', stock: 0, image: '4/2026/09/20-Juicy-Peach-Ice.png' },
+  { id: 'lemon-lime', name: 'Lemon Lime', stock: 0, image: '4/2026/09/6-Lemon-Lime.png' },
+  { id: 'triple-melon', name: 'Triple Melon', stock: 0, image: '4/2026/09/16-Triple-Melon.png' },
+  { id: 'blueberry-ice', name: 'Blueberry Ice', stock: 0, image: '4/2026/09/2-Blueberry-Ice.png' },
+  { id: 'cocoloco', name: 'Cocoloco', stock: 0, image: '4/2026/09/17-Cocoloco.png' },
+  { id: 'cotton-candy', name: 'Cotton Candy', stock: 0, image: '4/2026/09/19-Cotton-Candy.png' },
+  { id: 'double-apple', name: 'Double Apple', stock: 0, image: '4/2026/09/3-Double-Apple.png' },
+  { id: 'love-66', name: 'Love 66', stock: 0, image: '4/2026/09/1-love-66.png' },
+  { id: 'peach-berry', name: 'Peach Berry', stock: 0, image: '4/2026/09/15-Peach-Berry.png' },
+  { id: 'peach-mango-pineapple', name: 'Peach Mango Pineapple', stock: 0, image: '4/2026/09/13-Peach-Mango-Pineapple.png' },
+  { id: 'pink-lemonade', name: 'Pink Lemonade', stock: 0, image: '4/2026/09/11-Pink-Lemonade.png' },
+  { id: 'raspberry-watermelon', name: 'Raspberry Watermelon', stock: 0, image: '4/2026/09/9-Raspberry-Watermelon.png' },
+  { id: 'strawberry-banana', name: 'Strawberry Banana', stock: 0, image: '4/2026/09/8-Strawberry-Banana.png' },
+  { id: 'strawberry-ice', name: 'Strawberry Ice', stock: 0, image: '4/2026/09/12-Strawberry-Ice.png' },
+  { id: 'strawberry-kiwi', name: 'Strawberry Kiwi', stock: 0, image: '4/2026/09/5-Strawberry-Kiwi.png' },
+  { id: 'triple-cherry', name: 'Triple Cherry', stock: 0, image: '4/2026/09/14-Triple-Cherry.png' },
+  { id: 'watermelon-ice', name: 'Watermelon Ice', stock: 0, image: '4/2026/09/4-Watermelon-Ice.png' }
 ];
 
 const storageKey = 'vapershop-reus-cart-v1';
